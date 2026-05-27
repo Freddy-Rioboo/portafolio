@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - Freddy Riobo</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A2342',
+                        secondary: '#DA751C',
+                        accent: '#008080',
+                        light: '#F5F5F5',
+                        cream: '#FFFDF7'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0A2342 0%, #008080 100%);
+        }
+        .section-padding {
+            padding: 6rem 1rem;
+        }
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
+        }
+        .section-visual {
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 24px 50px rgba(10, 35, 66, 0.12);
+        }
+        .section-visual img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        .service-media {
+            height: 12rem;
+            overflow: hidden;
+        }
+        .service-media img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        .service-pill {
+            background: rgba(10, 35, 66, 0.08);
+            color: #0A2342;
+        }
+        .modal-backdrop {
+            background: rgba(10, 35, 66, 0.72);
+            backdrop-filter: blur(6px);
+        }
+    </style>
+</head>
+<body class="bg-light text-dark font-sans">
+    <nav class="fixed w-full z-50 bg-white bg-opacity-90 backdrop-blur-sm shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-xl font-bold text-primary">Freddy<span class="text-secondary">Riobo</span></a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#about" class="text-gray-600 hover:text-primary transition-colors">Sobre mí</a>
+                    <a href="index.html#experience" class="text-gray-600 hover:text-primary transition-colors">Experiencia</a>
+                    <a href="index.html#education" class="text-gray-600 hover:text-primary transition-colors">Educación</a>
+                    <a href="index.html#skills" class="text-gray-600 hover:text-primary transition-colors">Habilidades</a>
+                    <a href="projects.html" class="text-gray-600 hover:text-primary transition-colors">Proyectos</a>
+                    <a href="#" class="text-primary font-medium">Servicios</a>
+                    <a href="index.html#contact" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition-colors">Contacto</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-gray-600">
+                        <i data-feather="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary">Sobre mí</a>
+                <a href="index.html#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary">Experiencia</a>
+                <a href="index.html#education" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary">Educación</a>
+                <a href="index.html#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary">Habilidades</a>
+                <a href="projects.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary">Proyectos</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-primary">Servicios</a>
+                <a href="index.html#contact" class="block px-3 py-2 rounded-md text-base font-medium bg-primary text-white">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-24 pb-12 md:pt-32 md:pb-24 gradient-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 font-serif" data-aos="fade-up" data-aos-duration="900">
+                        Servicios <span class="text-yellow-300">Digitales</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-indigo-100 max-w-4xl mx-auto lg:mx-0" data-aos="fade-up" data-aos-delay="120" data-aos-duration="900">
+                        Diseño, desarrollo y automatización para convertir procesos manuales e ideas de negocio en experiencias web claras, escalables y rentables.
+                    </p>
+                </div>
+                <div class="section-visual h-72 lg:h-80" data-aos="fade-left" data-aos-duration="950" data-aos-delay="180">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80" alt="Reunión profesional planificando servicios digitales y estrategia tecnológica">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 font-serif">Cómo puedo <span class="text-primary">ayudarte</span></h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="mt-6 text-xl text-gray-600 max-w-3xl mx-auto">
+                    Cada servicio está orientado a resolver un problema concreto: captar clientes, mejorar tu presencia digital o automatizar tareas que hoy consumen tiempo y dinero.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80" alt="Diseño y desarrollo de página web profesional a medida">
+                    </div>
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-primary">Páginas web a medida</h3>
+                            <i data-feather="layout" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">Sitios diseñados para representar tu marca, comunicar tu propuesta de valor y convertir visitas en oportunidades reales.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="service-pill px-2 py-1 rounded text-xs">Landing pages</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Sitios corporativos</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Diseño responsive</span>
+                        </div>
+                        <ul class="space-y-3 text-gray-700 mb-6">
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Desarrollo alineado a tus objetivos comerciales.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Estructura clara para mejorar confianza y conversiones.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Optimización para escritorio y móvil.</span></li>
+                        </ul>
+                        <button type="button" class="open-contact-modal w-full bg-primary text-white font-semibold py-3 px-6 rounded-lg hover:bg-secondary transition-colors" data-service="Páginas web a medida">Contactar</button>
+                    </div>
+                </article>
+
+                <article class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="100">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=1200&q=80" alt="Actualización y mantenimiento técnico de sitios web">
+                    </div>
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-primary">Actualización y mantenimiento</h3>
+                            <i data-feather="refresh-cw" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">Mantengo tu sitio actualizado, seguro y funcional para que tu negocio no pierda credibilidad ni oportunidades por fallos técnicos.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="service-pill px-2 py-1 rounded text-xs">Corrección de errores</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Nuevas secciones</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Soporte técnico</span>
+                        </div>
+                        <ul class="space-y-3 text-gray-700 mb-6">
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Actualización de contenido, diseño y funcionalidades.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Mantenimiento preventivo para evitar caídas o errores.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Mejoras continuas según el crecimiento de tu negocio.</span></li>
+                        </ul>
+                        <button type="button" class="open-contact-modal w-full bg-primary text-white font-semibold py-3 px-6 rounded-lg hover:bg-secondary transition-colors" data-service="Actualización y mantenimiento web">Contactar</button>
+                    </div>
+                </article>
+
+                <article class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="180">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80" alt="Desarrollo de aplicaciones web para tiendas, membresías y plataformas">
+                    </div>
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-primary">Aplicaciones web</h3>
+                            <i data-feather="monitor" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">Construyo herramientas web pensadas para automatizar procesos, vender, enseñar o gestionar comunidades y membresías.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="service-pill px-2 py-1 rounded text-xs">Tiendas virtuales</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Plataformas educativas</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Membresías</span>
+                        </div>
+                        <ul class="space-y-3 text-gray-700 mb-6">
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Desarrollo de blogs, foros, e-commerce y sistemas personalizados.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Experiencias enfocadas en usabilidad y rendimiento.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Escalabilidad para acompañar nuevas etapas del proyecto.</span></li>
+                        </ul>
+                        <button type="button" class="open-contact-modal w-full bg-primary text-white font-semibold py-3 px-6 rounded-lg hover:bg-secondary transition-colors" data-service="Desarrollo de aplicaciones web">Contactar</button>
+                    </div>
+                </article>
+
+                <article class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80" alt="Automatización administrativa con datos, hojas de cálculo y procesos internos">
+                    </div>
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-primary">Automatización administrativa con IA</h3>
+                            <i data-feather="cpu" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">Reduzco trabajo repetitivo con flujos automáticos que ordenan información, actualizan registros y disparan acciones en segundos.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="service-pill px-2 py-1 rounded text-xs">Excel y hojas de cálculo</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Bases de datos</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Procesos internos</span>
+                        </div>
+                        <ul class="space-y-3 text-gray-700 mb-6">
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Carga, orden y clasificación de datos de forma automática.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Sincronización y actualización entre distintas fuentes de datos.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Automatizaciones a medida para ahorrar tiempo operativo.</span></li>
+                        </ul>
+                        <button type="button" class="open-contact-modal w-full bg-primary text-white font-semibold py-3 px-6 rounded-lg hover:bg-secondary transition-colors" data-service="Automatización administrativa con IA">Contactar</button>
+                    </div>
+                </article>
+
+                <article class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="100">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1200&q=80" alt="Chatbot y atención automatizada para captar leads y responder clientes">
+                    </div>
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-primary">Chatbots y atención automatizada</h3>
+                            <i data-feather="message-square" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">Implemento asistentes estáticos o dinámicos para captar leads, responder preguntas frecuentes y mejorar la atención sin saturar al equipo.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="service-pill px-2 py-1 rounded text-xs">Chatbots web</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Respuestas inteligentes</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Captura de leads</span>
+                        </div>
+                        <ul class="space-y-3 text-gray-700 mb-6">
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Asistentes para resolver consultas frecuentes en tiempo real.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Experiencias conversacionales más ágiles y profesionales.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Mejor disponibilidad sin perder calidad en la comunicación.</span></li>
+                        </ul>
+                        <button type="button" class="open-contact-modal w-full bg-primary text-white font-semibold py-3 px-6 rounded-lg hover:bg-secondary transition-colors" data-service="Chatbots y atención automatizada">Contactar</button>
+                    </div>
+                </article>
+
+                <article class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="180">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80" alt="Automatización de emails, alertas y notificaciones para seguimiento comercial">
+                    </div>
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-primary">Emails, alertas y notificaciones</h3>
+                            <i data-feather="send" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">Organizo comunicaciones automáticas para que no pierdas contactos importantes ni tareas críticas dentro de tu operación.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="service-pill px-2 py-1 rounded text-xs">Email automation</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">WhatsApp</span>
+                            <span class="service-pill px-2 py-1 rounded text-xs">Telegram</span>
+                        </div>
+                        <ul class="space-y-3 text-gray-700 mb-6">
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Clasificación y respuestas automáticas asistidas por IA.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Notificaciones cuando un nuevo cliente contacta tu negocio.</span></li>
+                            <li class="flex"><i data-feather="check-circle" class="w-5 h-5 text-accent mr-2 mt-0.5"></i><span>Integración de avisos para seguimiento rápido y ordenado.</span></li>
+                        </ul>
+                        <button type="button" class="open-contact-modal w-full bg-primary text-white font-semibold py-3 px-6 rounded-lg hover:bg-secondary transition-colors" data-service="Emails, alertas y notificaciones automatizadas">Contactar</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-lg p-8 md:p-12" data-aos="fade-up" data-aos-duration="900">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                    <div>
+                        <h2 class="text-3xl font-bold font-serif text-primary mb-4">Mi enfoque de trabajo</h2>
+                        <p class="text-gray-600">No se trata solo de desarrollar, sino de construir soluciones que respondan a un problema real y generen una mejora medible para tu proyecto.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-3">Claridad estratégica</h3>
+                        <p class="text-gray-600">Definimos juntos el objetivo del proyecto antes de escribir una sola línea de código.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-3">Implementación práctica</h3>
+                        <p class="text-gray-600">Priorizo soluciones útiles, escalables y fáciles de mantener a mediano plazo.</p>
+                    </div>
+                </div>
+                <div class="section-visual h-64 mt-8" data-aos="fade-up" data-aos-duration="850" data-aos-delay="120">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1400&q=80" alt="Planificación e implementación de servicios digitales con enfoque estratégico">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-primary text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0" data-aos="fade-right" data-aos-duration="850">
+                    <a href="index.html" class="text-2xl font-bold">Freddy<span class="text-secondary">Riobo</span></a>
+                    <p class="mt-2 text-cream">Desarrollador Web Full-Stack</p>
+                </div>
+                <div class="flex space-x-6" data-aos="fade-left" data-aos-duration="850" data-aos-delay="120">
+                    <a href="https://github.com/Freddy-Rioboo" class="text-cream hover:text-secondary">
+                        <i data-feather="github" class="w-6 h-6"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/freddy-david-riobo-dev2024/" class="text-cream hover:text-secondary">
+                        <i data-feather="linkedin" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-cream text-center text-cream">
+                <p>&copy; 2025 Freddy Riobo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="contact-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 modal-backdrop">
+        <div class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden">
+            <div class="flex items-start justify-between px-6 py-5 border-b border-gray-100">
+                <div>
+                    <p class="text-sm uppercase tracking-[0.2em] text-accent font-semibold">Solicitud de servicio</p>
+                    <h3 id="modal-service-title" class="text-2xl font-bold text-primary mt-1">Contactar servicio</h3>
+                </div>
+                <button type="button" id="close-contact-modal" class="text-gray-500 hover:text-primary">
+                    <i data-feather="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <form action="https://formsubmit.co/rioboo.2@hotmail.com" method="POST" class="p-6 md:p-8 space-y-5">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_subject" id="modal-subject" value="Nuevo mensaje desde servicios del portafolio">
+                <input type="hidden" name="service" id="modal-service-input" value="">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label for="modal-name" class="block text-gray-700 font-medium mb-2">Nombre</label>
+                        <input type="text" name="name" id="modal-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="modal-phone" class="block text-gray-700 font-medium mb-2">Teléfono</label>
+                        <input type="tel" name="phone" id="modal-phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                </div>
+                <div>
+                    <label for="modal-email" class="block text-gray-700 font-medium mb-2">Email</label>
+                    <input type="email" name="email" id="modal-email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+                <div>
+                    <label for="modal-message" class="block text-gray-700 font-medium mb-2">Mensaje</label>
+                    <textarea name="message" id="modal-message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 justify-end">
+                    <button type="button" id="cancel-contact-modal" class="px-5 py-3 rounded-lg border border-gray-300 text-gray-700 hover:border-primary hover:text-primary transition-colors">Cancelar</button>
+                    <button type="submit" class="bg-primary text-white font-semibold py-3 px-6 rounded-lg hover:bg-secondary transition-colors">Enviar consulta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const contactModal = document.getElementById('contact-modal');
+        const modalTitle = document.getElementById('modal-service-title');
+        const modalServiceInput = document.getElementById('modal-service-input');
+        const modalSubject = document.getElementById('modal-subject');
+        const modalMessage = document.getElementById('modal-message');
+        const closeContactModal = document.getElementById('close-contact-modal');
+        const cancelContactModal = document.getElementById('cancel-contact-modal');
+        const modalName = document.getElementById('modal-name');
+
+        const openModal = (serviceName) => {
+            modalTitle.textContent = serviceName;
+            modalServiceInput.value = serviceName;
+            modalSubject.value = `Consulta sobre ${serviceName}`;
+            modalMessage.value = `Hola Freddy, quiero recibir informacion sobre ${serviceName}.`;
+            contactModal.classList.remove('hidden');
+            contactModal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+            window.setTimeout(() => modalName.focus(), 50);
+        };
+
+        const closeModal = () => {
+            contactModal.classList.add('hidden');
+            contactModal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        };
+
+        document.querySelectorAll('.open-contact-modal').forEach((button) => {
+            button.addEventListener('click', () => {
+                openModal(button.dataset.service || 'Servicio');
+            });
+        });
+
+        closeContactModal.addEventListener('click', closeModal);
+        cancelContactModal.addEventListener('click', closeModal);
+
+        contactModal.addEventListener('click', (event) => {
+            if (event.target === contactModal) {
+                closeModal();
+            }
+        });
+
+        window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !contactModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        AOS.init({
+            once: true,
+            duration: 850,
+            easing: 'ease-out-cubic',
+            offset: 90
+        });
+
+        feather.replace();
+    </script>
+</body>
+</html>
