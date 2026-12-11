@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyectos - Freddy Riobo</title>
-    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <title>Projects — Freddy Riobo | Python Backend, SaaS &amp; AI Workflows</title>
+    <meta name="description" content="Production clinical SaaS applications, GPT-4 + n8n conversational agents, e-learning platforms, and custom web architectures engineered by Freddy Riobo.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projects — Freddy Riobo | Python Backend, SaaS &amp; AI Workflows">
+    <meta property="og:description" content="Production clinical SaaS applications, GPT-4 + n8n conversational agents, e-learning platforms, and custom web architectures engineered by Freddy Riobo.">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/feather-icons"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="style.css">
     <script>
         tailwind.config = {
             theme: {
@@ -17,7 +22,7 @@
                         primary: '#0A2342',
                         secondary: '#DA751C',
                         accent: '#008080',
-                        light: '#F5F5F5',
+                        light: '#F8FAFC',
                         cream: '#FFFDF7'
                     },
                     fontFamily: {
@@ -28,319 +33,301 @@
             }
         }
     </script>
-<style>
-        .gradient-bg {
-            background: linear-gradient(135deg, #0A2342 0%, #008080 100%);
-        }
-.section-padding {
-            padding: 6rem 1rem;
-        }
-        .project-card {
-            transition: all 0.3s ease;
-        }
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-        }
-        .section-visual {
-            overflow: hidden;
-            border-radius: 1.5rem;
-            box-shadow: 0 24px 50px rgba(10, 35, 66, 0.12);
-        }
-        .section-visual img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-        }
-        .filter-btn {
-            transition: all 0.3s ease;
-        }
-        .filter-btn.active {
-            background-color: #8B5CF6;
-            color: white;
-        }
-    </style>
 </head>
-<body class="bg-light text-dark font-sans">
+<body data-page="projects" class="bg-light text-slate-800 font-sans">
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-white bg-opacity-90 backdrop-blur-sm shadow-sm">
+    <nav id="site-nav" class="site-nav fixed w-full z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
-                    <a href="index.html" class="text-xl font-bold text-primary">Freddy<span class="text-secondary">Riobo</span></a>
+                    <a href="index.html" class="text-xl font-bold tracking-tight text-primary">Freddy<span class="text-secondary">Riobo</span></a>
                 </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="index.html#about" class="text-gray-600 hover:text-primary transition-colors">Sobre mí</a>
-                    <a href="index.html#experience" class="text-gray-600 hover:text-primary transition-colors">Experiencia</a>
-                    <a href="index.html#education" class="text-gray-600 hover:text-primary transition-colors">Educación</a>
-                    <a href="index.html#skills" class="text-gray-600 hover:text-primary transition-colors">Habilidades</a>
-                    <a href="#" class="text-primary font-medium">Proyectos</a>
-                    <a href="services.html" class="text-gray-600 hover:text-primary transition-colors">Servicios</a>
-                    <a href="index.html#contact" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition-colors">Contacto</a>
+                <div class="hidden lg:flex items-center space-x-7">
+                    <a href="index.html#about" data-i18n="nav.about" class="nav-link">About</a>
+                    <a href="projects.html" data-i18n="nav.projects" class="nav-link active">Projects</a>
+                    <a href="index.html#experience" data-i18n="nav.experience" class="nav-link">Experience</a>
+                    <a href="index.html#education" data-i18n="nav.education" class="nav-link">Education</a>
+                    <a href="index.html#skills" data-i18n="nav.skills" class="nav-link">Skills</a>
+                    <a href="services.html" data-i18n="nav.services" class="nav-link">Services</a>
+                    <div class="lang-switch" role="group" aria-label="Language selector">
+                        <button type="button" class="lang-btn active" data-lang-switch="en" aria-pressed="true">EN</button>
+                        <button type="button" class="lang-btn" data-lang-switch="es" aria-pressed="false">ES</button>
+                    </div>
+                    <a href="index.html#contact" data-i18n="nav.contact" class="btn-primary-modern text-sm font-semibold px-4 py-2 rounded-lg">Contact</a>
                 </div>
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-button" class="text-gray-600">
+                <div class="lg:hidden flex items-center gap-3">
+                    <div class="lang-switch" role="group" aria-label="Language selector">
+                        <button type="button" class="lang-btn active" data-lang-switch="en" aria-pressed="true">EN</button>
+                        <button type="button" class="lang-btn" data-lang-switch="es" aria-pressed="false">ES</button>
+                    </div>
+                    <button id="mobile-menu-button" type="button" aria-label="Toggle Menu" class="text-slate-600 hover:text-primary">
                         <i data-feather="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
             </div>
         </div>
         <!-- Mobile menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="index.html#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary">Sobre mí</a>
-                <a href="index.html#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary">Experiencia</a>
-                <a href="index.html#education" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary">Educación</a>
-                <a href="index.html#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary">Habilidades</a>
-                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-primary">Proyectos</a>
-                <a href="services.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary">Servicios</a>
-                <a href="index.html#contact" class="block px-3 py-2 rounded-md text-base font-medium bg-primary text-white">Contacto</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-lg">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="index.html#about" data-i18n="nav.about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50">About</a>
+                <a href="projects.html" data-i18n="nav.projects" class="block px-3 py-2 rounded-md text-base font-semibold text-primary bg-slate-50">Projects</a>
+                <a href="index.html#experience" data-i18n="nav.experience" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50">Experience</a>
+                <a href="index.html#education" data-i18n="nav.education" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50">Education</a>
+                <a href="index.html#skills" data-i18n="nav.skills" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50">Skills</a>
+                <a href="services.html" data-i18n="nav.services" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50">Services</a>
+                <a href="index.html#contact" data-i18n="nav.contact" class="block px-3 py-2.5 rounded-lg text-base font-semibold btn-primary-modern text-center mt-2">Contact</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="pt-24 pb-12 md:pt-32 md:pb-24 gradient-bg text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="pt-28 pb-16 md:pt-36 md:pb-24 gradient-bg hero-grid-overlay text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
                 <div class="text-center lg:text-left">
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 font-serif" data-aos="fade-up" data-aos-duration="900">
-                        Mis <span class="text-yellow-300">Proyectos</span>
+                    <div class="mb-4" data-aos="fade-down" data-aos-duration="750">
+                        <span class="hero-pill">
+                            <i data-feather="layers" class="w-3.5 h-3.5 text-amber-300"></i>
+                            <span data-i18n="projects.kicker">Production Systems</span>
+                        </span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 font-serif tracking-tight" data-aos="fade-up" data-aos-delay="80" data-aos-duration="850">
+                        <span data-i18n="projects_page.hero_1">Engineering</span> <span data-i18n="projects_page.hero_2" class="text-amber-300">Portfolio</span>
                     </h1>
-                    <p class="text-xl md:text-2xl text-indigo-100 max-w-3xl mx-auto lg:mx-0" data-aos="fade-up" data-aos-delay="120" data-aos-duration="900">
-                        Explora trabajos reales donde combino diseño, desarrollo y enfoque de negocio para construir soluciones digitales útiles y atractivas.
+                    <p data-i18n="projects_page.hero_sub" class="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto lg:mx-0 leading-relaxed" data-aos="fade-up" data-aos-delay="160" data-aos-duration="850">
+                        Production SaaS platforms, conversational AI workflows, e-learning systems, and responsive web applications built for real users.
                     </p>
                 </div>
-                <div class="section-visual h-72 lg:h-80" data-aos="fade-left" data-aos-duration="950" data-aos-delay="180">
-                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80" alt="Equipo revisando proyectos digitales y estrategia de producto">
+                <div class="section-visual h-72 lg:h-80" data-aos="zoom-in" data-aos-duration="900" data-aos-delay="180">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80" alt="Software architecture and digital product delivery">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects Catalog -->
     <section class="section-padding">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mb-12">
-                <div class="section-visual h-64" data-aos="fade-right" data-aos-duration="850">
-                    <img src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?auto=format&fit=crop&w=1400&q=80" alt="Mesa de trabajo con pantallas mostrando diseño y desarrollo web">
-                </div>
-                <div data-aos="fade-left" data-aos-duration="850" data-aos-delay="100">
-                    <h2 class="text-3xl font-bold text-primary mb-4 font-serif">Proyectos que comunican, convierten y resuelven</h2>
-                    <p class="text-lg text-gray-600">Cada proyecto refleja una necesidad distinta: optimizar procesos, vender servicios o fortalecer una marca digital. Las imágenes y capturas muestran el contexto real del producto final.</p>
-                </div>
+            <div class="text-center max-w-3xl mx-auto mb-10" data-aos="fade-up" data-aos-duration="800">
+                <h2 data-i18n="projects_page.lead_title" class="text-2xl md:text-3xl font-bold text-primary mb-3 font-serif tracking-tight">
+                    Software engineered for reliability, security, and real business impact
+                </h2>
+                <div class="section-divider mb-4"></div>
+                <p data-i18n="projects_page.lead_desc" class="text-lg text-slate-600">
+                    From encrypted multi-specialty medical platforms in PostgreSQL to automated WhatsApp agents in n8n and custom web platforms.
+                </p>
             </div>
-            <!-- Filter Buttons -->
-            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up" data-aos-duration="850">
-                <button class="filter-btn active px-6 py-2 rounded-full border border-primary bg-primary text-white" data-aos="zoom-in" data-aos-delay="40">Todos</button>
-                <button class="filter-btn px-6 py-2 rounded-full border border-gray-300" data-aos="zoom-in" data-aos-delay="80">Web</button>
-                <button class="filter-btn px-6 py-2 rounded-full border border-gray-300" data-aos="zoom-in" data-aos-delay="120">Full-Stack</button>
-                <button class="filter-btn px-6 py-2 rounded-full border border-gray-300" data-aos="zoom-in" data-aos-delay="160">Frontend</button>
-                <button class="filter-btn px-6 py-2 rounded-full border border-gray-300" data-aos="zoom-in" data-aos-delay="200">Backend</button>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up" data-aos-delay="80" data-aos-duration="750">
+                <button type="button" data-filter="all" data-i18n="projects_page.filter_all" class="filter-btn active px-5 py-2 rounded-full border border-slate-300 text-sm font-semibold">All</button>
+                <button type="button" data-filter="fullstack" data-i18n="projects_page.filter_fullstack" class="filter-btn px-5 py-2 rounded-full border border-slate-300 text-sm font-semibold">Full-Stack &amp; SaaS</button>
+                <button type="button" data-filter="ai" data-i18n="projects_page.filter_ai" class="filter-btn px-5 py-2 rounded-full border border-slate-300 text-sm font-semibold">AI &amp; Automation</button>
+                <button type="button" data-filter="frontend" data-i18n="projects_page.filter_frontend" class="filter-btn px-5 py-2 rounded-full border border-slate-300 text-sm font-semibold">Frontend &amp; Web</button>
             </div>
-<!-- Projects Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800">
-                    <img src="img/prescriba.png" alt="Prescriba.net" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-3">
-                            <h3 class="text-xl font-bold">Prescriba.net</h3>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Full-Stack</span>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 1. Prescriba.net (Flagship) -->
+                <article data-categories="fullstack ai" class="project-card featured-project-card rounded-2xl overflow-hidden flex flex-col" data-aos="fade-up" data-aos-duration="700">
+                    <div class="project-media">
+                        <img src="img/prescriba.png" alt="Prescriba.net Clinical SaaS Platform" class="cover-fill">
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <h3 data-i18n="projects.prescriba.title" class="text-xl font-bold text-primary">Prescriba.net</h3>
+                            <span data-i18n="projects.prescriba.badge" class="bg-amber-50 text-amber-900 border border-amber-200 font-semibold px-2.5 py-1 rounded-full text-xs shrink-0">Flagship Production SaaS</span>
                         </div>
-                        <p class="text-gray-600 mb-4">Aplicación Web desarrollada con Flask (Framwork de python) en el backend y html, css y js en el frontend (sin frameworks). La aplicacion gestiona los datos de pacientes, envía recordatorio de consultas y ofrece una interface intuitiva y profeisonal para los medicos e incluye IA para gestionar de manera facil y profeisonal informes medicos Además, la app genera automaticamente recipec medicos permitiendo al medico tener más tiempo en atender al paciente.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Python</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Flask</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">SQLite</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">HTML</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">CSS</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">JavaScript</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">IA integrada</span>
+                        <p data-i18n="projects.prescriba.desc" class="text-slate-600 text-sm mb-5 leading-relaxed flex-1">
+                            Multi-specialty clinical SaaS platform in production used by practicing physicians. Python backend (Flask, SQLAlchemy) and PostgreSQL (80+ Alembic migrations deployed on Render), application-level AES-GCM encryption for medical records, automated ultrasound PDF report parsing (pdfplumber), dynamic medical reports (ReportLab), Cloudflare R2 storage, and AI-assisted clinical workflows. Under continuous architectural refactoring and security hardening.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Alembic</span>
+                            <span class="tech-tag">AES-GCM</span>
+                            <span class="tech-tag">Cloudflare R2</span>
+                            <span class="tech-tag">AI Workflows</span>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://www.prescriba.net/" target="_blank" class="text-accent font-semibold hover:underline">Ver Proyecto</a>
-                            <a href="https://github.com/freddyriobo/prescriba" target="_blank" class="text-gray-600 hover:text-accent">
-                                <i data-feather="github" class="w-5 h-5"></i>
+                        <div class="pt-4 border-t border-slate-100">
+                            <a href="https://www.prescriba.net/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent font-semibold hover:text-primary transition-colors">
+                                <span data-i18n="projects.view_project">View Live Project</span>
+                                <i data-feather="arrow-up-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Project 2 -->
-                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="120">
-                    <img src="img/logo-ligiamariac.jpg" alt="Ligiamariacoach.com" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-3">
-                            <h3 class="text-xl font-bold">Ligiamariacoach.com</h3>
-                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Web</span>
+                <!-- 2. Mundo Visión Centro Óptico -->
+                <article data-categories="ai frontend" class="project-card rounded-2xl overflow-hidden flex flex-col" data-aos="fade-up" data-aos-duration="700" data-aos-delay="70">
+                    <div class="project-media">
+                        <img src="img/logo-mundovision.png" alt="Mundo Visión Centro Óptico" class="logo-contain">
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <h3 data-i18n="projects.mundovision.title" class="text-xl font-bold text-primary">Mundo Visión Centro Óptico</h3>
+                            <span data-i18n="projects.mundovision.badge" class="bg-teal-50 text-teal-900 border border-teal-200 font-semibold px-2.5 py-1 rounded-full text-xs shrink-0">AI Agent + Web</span>
                         </div>
-                        <p class="text-gray-600 mb-4">Sitio responsivo con pasarela de pago PayPal para suscripciones. El sitio web está desarrollado con HTML, CSS y JavaScript ppuramente para ofrecer mayor rendimiento al cargar en el navegador. Es el segundo proyecto de desarrollo web sin backend utilizando diversas herramientas de tecnología para favorecer la funcionalidades requeridas como: pasarela de pago con paypal, blog con Blogger, envio de formulario de contacto con SubmitForm.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">HTML5</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">CSS3</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">JavaScript</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">PayPal API</span>
+                        <p data-i18n="projects.mundovision.desc" class="text-slate-600 text-sm mb-5 leading-relaxed flex-1">
+                            Mobile-First responsive One-Page website integrated with a production conversational AI agent powered by GPT-4 and n8n connected to WhatsApp for automated customer support and appointment booking.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="tech-tag">n8n</span>
+                            <span class="tech-tag">GPT-4 / LLM</span>
+                            <span class="tech-tag">WhatsApp AI Agent</span>
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://ligiamariacoach.vercel.app/" target="_blank" class="text-accent font-semibold hover:underline">Ver Proyecto</a>
-                            <a href="#" class="text-gray-600 hover:text-accent">
-                                <i data-feather="github" class="w-5 h-5"></i>
+                        <div class="pt-4 border-t border-slate-100">
+                            <a href="https://mundovision.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent font-semibold hover:text-primary transition-colors">
+                                <span data-i18n="projects.view_project">View Live Project</span>
+                                <i data-feather="arrow-up-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Project 3 -->
-                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="220">
-                    <img src="img/logo-kairosc.jpg"  alt="Kairo Solution Consulting" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-3">
-                            <h3 class="text-xl font-bold">Kairo Solution Consulting</h3>
-                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Frontend</span>
+                <!-- 3. Modo Consciente (E-Learning Platform) -->
+                <article data-categories="fullstack" class="project-card rounded-2xl overflow-hidden flex flex-col" data-aos="fade-up" data-aos-duration="700" data-aos-delay="140">
+                    <div class="project-media">
+                        <img src="img/modoconsciente-cover.svg" alt="Modo Consciente E-Learning Platform" class="cover-fill">
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <h3 data-i18n="projects.modoconsciente.title" class="text-xl font-bold text-primary">Modo Consciente (E-Learning Platform)</h3>
+                            <span data-i18n="projects.modoconsciente.badge" class="bg-indigo-50 text-indigo-900 border border-indigo-200 font-semibold px-2.5 py-1 rounded-full text-xs shrink-0">E-Learning Platform</span>
                         </div>
-                        <p class="text-gray-600 mb-4">Sitio web estático responsivo con animaciones y despliegue en Vercel para empresa de consultoría. Este proyecto está inconcluso por motivos personales del cliente, sin embargo he decidido compartirlo ya que forma parte de la experiencia en el desarrollo de mi primer sitio web realizado para un cliente de República Dominicana. El diseño es tomado de una muestra publicada y aprobada por el cliente y desarrollado con código HTML, CSS y JS puramente.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">HTML5</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">CSS3</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Bootstrap</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">JavaScript</span>
+                        <p data-i18n="projects.modoconsciente.desc" class="text-slate-600 text-sm mb-5 leading-relaxed flex-1">
+                            Web application for selling and managing online courses with user registration and authentication, cloud content management, and a student dashboard to track progress and enroll in new programs.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="tech-tag">Full-Stack</span>
+                            <span class="tech-tag">Auth</span>
+                            <span class="tech-tag">Cloud Storage</span>
+                            <span class="tech-tag">Dashboard</span>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://kairo-solution-fr.vercel.app/" class="text-accent font-semibold hover:underline">Ver Proyecto</a>
-                            <a href="#" class="text-gray-600 hover:text-accent">
-                                <i data-feather="github" class="w-5 h-5"></i>
+                        <div class="pt-4 border-t border-slate-100">
+                            <a href="https://modoconsciente.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent font-semibold hover:text-primary transition-colors">
+                                <span data-i18n="projects.view_project">View Live Project</span>
+                                <i data-feather="arrow-up-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
-                </div>
-                
-                <!-- Project 4 -->
-                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="220">
-                    <img src="img/logo-mundovision.png" style="width: 60% !important; height: auto; margin: 0 auto;"  alt="Mundo Visión Centro Óptico" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-3">
-                            <h3 class="text-xl font-bold">Mundo Visión Centro Óptico</h3>
-                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Frontend</span>
+                </article>
+
+                <!-- 4. Charleston Custom Painting -->
+                <article data-categories="frontend" class="project-card rounded-2xl overflow-hidden flex flex-col" data-aos="fade-up" data-aos-duration="700" data-aos-delay="60">
+                    <div class="project-media">
+                        <img src="img/logo-charlestoncustomptg.jpeg" alt="Charleston Custom Painting" class="logo-contain">
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <h3 data-i18n="projects.charleston.title" class="text-xl font-bold text-primary">Charleston Custom Painting</h3>
+                            <span data-i18n="projects.charleston.badge" class="bg-sky-50 text-sky-900 border border-sky-200 font-semibold px-2.5 py-1 rounded-full text-xs shrink-0">Bilingual Corporate Web</span>
                         </div>
-                        <p class="text-gray-600 mb-4">Sitio web responsivo Mobile First con arquitectura One Page enfocada en la experiencia del usuario y la usabilidad con fácil acceso a la comunicación por WhatsApp. El sitio web cuenta con un Agente IA que atiende las solicitudes de manera natural por WhatsApp.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">HTML5</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">CSS Tailwind</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Bootstrap</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">JavaScript</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Agente IA en WhatsApp</span>
+                        <p data-i18n="projects.charleston.desc" class="text-slate-600 text-sm mb-5 leading-relaxed flex-1">
+                            Fast, custom bilingual (EN/ES) responsive corporate website for a U.S.-based company, designed in Figma and built with clean HTML, CSS, and JavaScript.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">Bootstrap</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Bilingual EN/ES</span>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://mundovision.vercel.app" class="text-accent font-semibold hover:underline">Ver Proyecto</a>
-                            <a href="#" class="text-gray-600 hover:text-accent">
-                                <i data-feather="github" class="w-5 h-5"></i>
+                        <div class="pt-4 border-t border-slate-100">
+                            <a href="https://charlestoncustomptg.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent font-semibold hover:text-primary transition-colors">
+                                <span data-i18n="projects.view_project">View Live Project</span>
+                                <i data-feather="arrow-up-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Project 5 -->
-                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="220">
-                    <img src="img/logo-menalca.png" style="width: 100% !important; height: auto;" alt="Inspecciones Menalca C.A." class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-3">
-                            <h3 class="text-xl font-bold">Inspecciones Menalca C.A.</h3>
-                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Frontend</span>
+                <!-- 5. Inspecciones Menalca -->
+                <article data-categories="frontend ai" class="project-card rounded-2xl overflow-hidden flex flex-col" data-aos="fade-up" data-aos-duration="700" data-aos-delay="120">
+                    <div class="project-media">
+                        <img src="img/logo-menalca.png" alt="Inspecciones Menalca" class="logo-contain">
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <h3 data-i18n="projects.menalca.title" class="text-xl font-bold text-primary">Inspecciones Menalca</h3>
+                            <span data-i18n="projects.menalca.badge" class="bg-teal-50 text-teal-900 border border-teal-200 font-semibold px-2.5 py-1 rounded-full text-xs shrink-0">Corporate Web + AI</span>
                         </div>
-                        <p class="text-gray-600 mb-4">Rediseño y Refrescamiento de la pagina web de Inspecciones Menalca, empresa Venezolana que ofrece servicios de inspección y certificación industrial no Destructiva NDT. EL sitio cuenta con 3 páginas, describiendo de manera clara los servicios que ofrece y deja a la mano diversas maneras para que los usuarios establezcan contacto con servicio al cliente para atender solicitudes.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">HTML5</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">CSS Tailwind</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Bootstrap</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">JavaScript</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Agente IA en WhatsApp</span>
+                        <p data-i18n="projects.menalca.desc" class="text-slate-600 text-sm mb-5 leading-relaxed flex-1">
+                            Multi-page corporate website redesign for an industrial non-destructive testing (NDT) inspection and certification firm, featuring clear service architecture and automated WhatsApp customer routing.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">WhatsApp AI Agent</span>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://menalca.vercel.app" class="text-accent font-semibold hover:underline">Ver Proyecto</a>
-                            <a href="#" class="text-gray-600 hover:text-accent">
-                                <i data-feather="github" class="w-5 h-5"></i>
+                        <div class="pt-4 border-t border-slate-100">
+                            <a href="https://menalca.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent font-semibold hover:text-primary transition-colors">
+                                <span data-i18n="projects.view_project">View Live Project</span>
+                                <i data-feather="arrow-up-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Project 6 -->
-                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="220">
-                    <img src="img/logo-charlestoncustomptg.jpeg" style="width: 60% !important; height: auto; margin: 0 auto;" alt="Charleston Custom Painting" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-3">
-                            <h3 class="text-xl font-bold">Charleston Custom Painting</h3>
-                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Frontend</span>
+                <!-- 6. Sin Ideas -->
+                <article data-categories="frontend" class="project-card rounded-2xl overflow-hidden flex flex-col" data-aos="fade-up" data-aos-duration="700" data-aos-delay="180">
+                    <div class="project-media">
+                        <img src="img/sinideaslogo.png" alt="Sin Ideas Agency" class="logo-contain">
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <h3 data-i18n="projects.sinideas.title" class="text-xl font-bold text-primary">Sin Ideas Agency</h3>
+                            <span data-i18n="projects.sinideas.badge" class="bg-purple-50 text-purple-900 border border-purple-200 font-semibold px-2.5 py-1 rounded-full text-xs shrink-0">SEO &amp; UX Web</span>
                         </div>
-                        <p class="text-gray-600 mb-4">Sitio web estático responsivo e informativo hecho a la medida con selección de idioma en/es para empresa americana. Diseño realizado en Figma con apoyo de la IA y desarrollado en código HTML, CSS y JavaScript.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">HTML5</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">CSS Tailwind</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Bootstrap</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">JavaScript</span>
+                        <p data-i18n="projects.sinideas.desc" class="text-slate-600 text-sm mb-5 leading-relaxed flex-1">
+                            Mobile-first commercial website built with technical SEO optimization, high-conversion UX architecture, and 24/7 automated lead capture integration.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Technical SEO</span>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://charlestoncustomptg.com/" class="text-accent font-semibold hover:underline">Ver Proyecto</a>
-                            <a href="#" class="text-gray-600 hover:text-accent">
-                                <i data-feather="github" class="w-5 h-5"></i>
+                        <div class="pt-4 border-t border-slate-100">
+                            <a href="https://sin-ideas.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent font-semibold hover:text-primary transition-colors">
+                                <span data-i18n="projects.view_project">View Live Project</span>
+                                <i data-feather="arrow-up-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Project 7 -->
-                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="220">
-                    <img src="img/sinideaslogo.png" style="width: 60% !important; height: auto; margin: 0 auto;" alt="Sin Ideas" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-3">
-                            <h3 class="text-xl font-bold">Sin Ideas</h3>
-                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs"><strong>Frontend</strong></span>
+                <!-- 7. UPEL-IPB Academic Software Portal -->
+                <article data-categories="frontend" class="project-card rounded-2xl overflow-hidden flex flex-col" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">
+                    <div class="project-media">
+                        <img src="img/Logo-Edumusica-UPEL.png" alt="UPEL-IPB Academic Software Portal" class="logo-contain">
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <h3 data-i18n="projects.upel.title" class="text-xl font-bold text-primary">UPEL-IPB Academic Software Portal</h3>
+                            <span data-i18n="projects.upel.badge" class="bg-slate-100 text-slate-800 border border-slate-200 font-semibold px-2.5 py-1 rounded-full text-xs shrink-0">Academic Portal</span>
                         </div>
-                        <p class="text-gray-600 mb-4">Sitio web responvivo Mobile First method en el diseño. Esta pagina es informativa y está siendo construida con optimizacion SEO para mejorar el rendimiento y busqueda por parte de potenciales clientes en google. La página web, describirá detalladamente cada servicio y facilitará el acceso a la comunicacion con el departamento de ventas a través de un agente que tomará peticiones, ofrecerá información y pedidos 24/7. El sitio es moderno, facil de navegar ya que está enfocado en la Experiencia de usuario UX/UI.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">HTML5</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">CSS Tailwind</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Bootstrap</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">JavaScript</span>
+                        <p data-i18n="projects.upel.desc" class="text-slate-600 text-sm mb-5 leading-relaxed flex-1">
+                            Institutional web platform architected and directed in collaboration with university students in the Applied Educational Software curriculum at UPEL-IPB.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">Bootstrap</span>
+                            <span class="tech-tag">JavaScript</span>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://sin-ideas.vercel.app" class="text-accent font-semibold hover:underline">Ver Proyecto</a>
-                            <a href="" class="text-gray-600 hover:text-accent">
-                                <i data-feather="github" class="w-5 h-5"></i>
-                            </a>
+                        <div class="pt-4 border-t border-slate-100">
+                            <span data-i18n="projects.upel.status" class="inline-flex items-center gap-1.5 text-slate-500 text-sm font-medium">
+                                Academic Program Project
+                            </span>
                         </div>
                     </div>
-                </div>
-
-                <!-- Project 8 -->
-                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="220">
-                    <img src="img/Logo-Edumusica-UPEL.png" style="width: 100% !important; height: auto; margin: 0 auto;" alt="Charleston Custom Painting" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-3">
-                            <h3 class="text-xl font-bold">Programa Educación Musical UPEL-IPB</h3>
-                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs"><strong>En Desarrollo</strong></span>
-                        </div>
-                        <p class="text-gray-600 mb-4"> Sitio web dedicado a la Especialidad de Educación musical de la UPEL-IPB. Este proyecto está siendo desarrollado con los estudiantes de la unidad curricular "Software en la Educacion musical" como proyecto final del periodo 8vo académico. La arquitectura, componente y funcionalidades dirigida por mi persona y las secciones, contenido y desarrollo, en conjunto con los estudiantes de dicha unidad curricular. </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">HTML5</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">CSS Tailwind</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Bootstrap</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">JavaScript</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <a href="" class="text-accent font-semibold hover:underline">Proyecto en Desarrollo</a>
-                            <a href="" class="text-gray-600 hover:text-accent">
-                                <i data-feather="github" class="w-5 h-5"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                
-
-                </div>
+                </article>
             </div>
         </div>
     </section>
@@ -348,57 +335,87 @@
     <!-- Footer -->
     <footer class="bg-primary text-white py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-6 md:mb-0" data-aos="fade-right" data-aos-duration="850">
-                    <a href="index.html" class="text-2xl font-bold">Freddy<span class="text-secondary">Riobo</span></a>
-                    <p class="mt-2 text-cream">Desarrollador Web Full-Stack</p>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <a href="index.html" class="text-2xl font-bold tracking-tight">Freddy<span class="text-secondary">Riobo</span></a>
+                    <p data-i18n="footer.subtitle" class="mt-2 text-slate-300 text-sm md:text-base">
+                        Python Backend &amp; Full-Stack Developer | AI Workflows &amp; Orchestrated Development
+                    </p>
                 </div>
-                <div class="flex space-x-6" data-aos="fade-left" data-aos-duration="850" data-aos-delay="120">
-                    <a href="https://github.com/Freddy-Rioboo" class="text-cream hover:text-secondary">
-                        <i data-feather="github" class="w-6 h-6"></i>
+                <div class="flex items-center space-x-5">
+                    <a href="mailto:freddy.riobo.dev@gmail.com" aria-label="Email Freddy Riobo" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center text-cream hover:bg-secondary transition-colors">
+                        <i data-feather="mail" class="w-5 h-5"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/freddy-david-riobo-dev2024/" class="text-cream hover:text-secondary">
-                        <i data-feather="linkedin" class="w-6 h-6"></i>
+                    <a href="https://github.com/Freddy-rioboo" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center text-cream hover:bg-secondary transition-colors">
+                        <i data-feather="github" class="w-5 h-5"></i>
                     </a>
-                    
+                    <a href="https://www.linkedin.com/in/freddy-riobo" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center text-cream hover:bg-secondary transition-colors">
+                        <i data-feather="linkedin" class="w-5 h-5"></i>
+                    </a>
                 </div>
             </div>
-            <div class="mt-8 pt-8 border-t border-cream text-center text-cream">
-                <p>&copy; 2025 Freddy Riobo. Todos los derechos reservados.</p>
+            <div class="mt-8 pt-8 border-t border-white border-opacity-15 text-center text-slate-300 text-sm">
+                <p data-i18n="footer.rights">&copy; 2026 Freddy Riobo. All rights reserved.</p>
             </div>
         </div>
     </footer>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-        // Mobile menu toggle
+
+    <button id="scroll-top-btn" type="button" aria-label="Scroll to top" class="scroll-top-btn">
+        <i data-feather="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script src="js/i18n.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        const siteNav = document.getElementById('site-nav');
+        const scrollTopBtn = document.getElementById('scroll-top-btn');
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
-        
+
         mobileMenuButton.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
-        
-        // Filter buttons functionality
+
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            siteNav.classList.toggle('nav-scrolled', y > 24);
+            scrollTopBtn.classList.toggle('visible', y > 420);
+        }, { passive: true });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Functional category filtering with AOS refresh
         const filterButtons = document.querySelectorAll('.filter-btn');
-        
-        filterButtons.forEach(button => {
+        const projectCards = document.querySelectorAll('#projects-grid [data-categories]');
+
+        filterButtons.forEach((button) => {
             button.addEventListener('click', () => {
-                // Remove active class from all buttons
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                // Add active class to clicked button
+                const selected = button.getAttribute('data-filter');
+                filterButtons.forEach((btn) => btn.classList.remove('active'));
                 button.classList.add('active');
-                // In a real implementation, you would filter projects here
+
+                projectCards.forEach((card) => {
+                    const cats = (card.getAttribute('data-categories') || '').split(/\s+/);
+                    const match = selected === 'all' || cats.includes(selected);
+                    card.classList.toggle('hidden', !match);
+                });
+                AOS.refresh();
             });
         });
 
         AOS.init({
             once: true,
-            duration: 850,
+            duration: 780,
             easing: 'ease-out-cubic',
-            offset: 90
+            offset: 70
         });
-        
-        // Initialize Feather Icons
+
+        document.addEventListener('portfolio:langchange', () => {
+            AOS.refresh();
+        });
+
         feather.replace();
     </script>
 </body>

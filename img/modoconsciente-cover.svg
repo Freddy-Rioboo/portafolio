@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Modo Consciente E-Learning Platform">
+  <defs>
+    <linearGradient id="mcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A2342"/>
+      <stop offset="55%" stop-color="#12395B"/>
+      <stop offset="100%" stop-color="#008080"/>
+    </linearGradient>
+    <linearGradient id="mcAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DA751C"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#mcBg)"/>
+  <circle cx="680" cy="80" r="140" fill="#FFFFFF" fill-opacity="0.05"/>
+  <circle cx="110" cy="380" r="170" fill="#008080" fill-opacity="0.18"/>
+  <!-- Dashboard card mockup -->
+  <rect x="130" y="72" width="540" height="306" rx="20" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <circle cx="162" cy="100" r="6" fill="#DA751C"/>
+  <circle cx="182" cy="100" r="6" fill="#FBBF24"/>
+  <circle cx="202" cy="100" r="6" fill="#34D399"/>
+  <line x1="130" y1="124" x2="670" y2="124" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="1"/>
+  <!-- Brand icon -->
+  <circle cx="400" cy="195" r="36" fill="url(#mcAccent)" fill-opacity="0.2" stroke="#F59E0B" stroke-width="2"/>
+  <path d="M386 198 C392 180, 408 180, 414 198 C408 206, 392 206, 386 198 Z" fill="none" stroke="#FFFDF7" stroke-width="2.5"/>
+  <circle cx="400" cy="195" r="5" fill="#F59E0B"/>
+  <!-- Typography -->
+  <text x="400" y="266" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="34" font-weight="700" fill="#FFFDF7" letter-spacing="0.5">Modo Consciente</text>
+  <text x="400" y="298" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500" fill="#CBD5E1" letter-spacing="2">E-LEARNING &amp; STUDENT PORTAL</text>
+  <!-- Progress pill -->
+  <rect x="300" y="322" width="200" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.18"/>
+  <rect x="300" y="322" width="142" height="10" rx="5" fill="url(#mcAccent)"/>
+</svg>
